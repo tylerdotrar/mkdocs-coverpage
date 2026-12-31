@@ -94,6 +94,10 @@ home_execute_js: | # Javascript to execute when accessing the homepage
   console.log("This is an example!");
 ```
 
+#### Custom icons
+
+The `home_button1_icon`, `home_button2_icon` and `home_button3_icon` options each render one inline SVG stored in `home.html`, every one wrapped in a `{%- if config.home_button1_icon == "people" -%}` style check - which is why only `people`, `gear` and `image` produce an icon, and any other value renders the button with no icon at all. Want something else, a Font Awesome glyph for example? Open the `home.html` copy from step 1, find the `<svg>` block inside the matching `home_buttonN_icon` conditional and replace its markup with your own inline SVG. This manual route is the one the repository author described in the [issue #1](https://github.com/tylerdotrar/mkdocs-coverpage/issues/1) thread (the request itself came from @SK-Crow); an `mkdocs.yml`-configurable icon list is still a planned improvement on the author's side.
+
 #### 4. Feed the template (`home.html`) and title properties into your site's root `README.md` / `index.md`.
 
 ![Properties](./docs/attachments/properties.png)
